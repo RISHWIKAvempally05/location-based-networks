@@ -71,7 +71,7 @@
                     <button class="mobile-toggle" onclick="toggleSidebar()" style="display: none;">
                         <i class="bi bi-list"></i>
                     </button>
-                    <h1 class="dashboard-title">User Overview</h1>
+                    <h1 class="dashboard-title">Operators Overview</h1>
                 </div>
                 <div class="user-info">
                     <div class="user-profile-container" id="userProfileContainer">
@@ -84,16 +84,32 @@
                         </div>
                     </div>
                 </div>
+                <div class="operator-selector-container" style="display: flex; align-items: center; gap: 10px;">
+                    <label for="header-operator-filter"
+                        style="font-weight: 500; font-size: 16px; color: var(--text-color);">Select Operator:</label>
+                    <select id="header-operator-filter" class="filter-select"
+                        style="padding: 8px 16px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); color: #fff; border: 1px solid rgba(255, 255, 255, 0.1); font-size: 16px; font-weight: 500; min-width: 150px; cursor: pointer; border-color: rgba(255, 255, 255, 0.2);">
+                        <option value="All">All Operators</option>
+                    </select>
+                </div>
             </div>
 
 
             <!-- 1. Data Table (Area-wise Network Performance Metrics) -->
             <div class="table-container mb-4">
-                <h3 class="viz-title">Area-wise Network Performance Metrics</h3>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 class="viz-title" style="margin-bottom: 0;">Area-wise Network Performance Metrics</h3>
+                    <div class="table-actions">
+                        <select id="table-operator-filter" class="filter-select"
+                            style="padding: 6px 16px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); font-size: 14px; outline: none; cursor: pointer;">
+                            <option value="All">All Operators</option>
+                        </select>
+                    </div>
+                </div>
                 <table class="data-table" id="data-table">
                     <thead>
                         <tr>
-                            <th class="sortable" data-column="area">Area</th>
+                            <th class="sortable" data-column="area">Area Name</th>
                             <th class="sortable" data-column="operator">Operator</th>
                             <th class="sortable" data-column="download">Avg Download Speed</th>
                             <th class="sortable" data-column="upload">Avg Upload Speed</th>
@@ -161,12 +177,15 @@
                     </div>
 
                     <div class="filter-group pbi-box">
-                        <label class="filter-label">Area & Type</label>
+                        <label class="filter-label">Area, Network & Operator</label>
                         <select id="filter-area" class="filter-select mb-2">
                             <option value="All">All Areas</option>
                         </select>
-                        <select id="filter-network" class="filter-select">
+                        <select id="filter-network" class="filter-select mb-2">
                             <option value="All">All Networks</option>
+                        </select>
+                        <select id="filter-operator" class="filter-select">
+                            <option value="All">All Operators</option>
                         </select>
                     </div>
 

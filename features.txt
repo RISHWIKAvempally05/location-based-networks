@@ -1,0 +1,1 @@
+Mobile_age, Tower_density(towers per km²), Congestion_Level_pct_30d, Network_type_5G, Operator_BSNL, Operator_Jio, Operator_Vi

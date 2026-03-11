@@ -67,6 +67,9 @@ class DashboardController {
             city: document.getElementById('filter-city'),
             area: document.getElementById('filter-area'),
             network: document.getElementById('filter-network'),
+            operator: document.getElementById('filter-operator'),
+            headerOperator: document.getElementById('header-operator-filter'),
+            tableOperator: document.getElementById('table-operator-filter'),
             pincode: document.getElementById('filter-pincode'),
             metric: document.getElementById('filter-metric'),
             pincodeSearch: document.getElementById('pincodeSearch')
@@ -75,6 +78,7 @@ class DashboardController {
         // Populate filter options
         this.populateStateFilter();
         this.populateNetworkFilter();
+        this.populateOperatorFilter();
 
         // Initialize Pincode Search
         this.initPincodeSearch();
@@ -114,6 +118,36 @@ class DashboardController {
         if (this.filterElements.network) {
             this.filterElements.network.addEventListener('change', (e) => {
                 dataProcessor.updateFilter('network', e.target.value);
+                this.updateDashboard();
+                saveFilters();
+            });
+        }
+
+        if (this.filterElements.operator) {
+            this.filterElements.operator.addEventListener('change', (e) => {
+                dataProcessor.updateFilter('operator', e.target.value);
+                if (this.filterElements.headerOperator) this.filterElements.headerOperator.value = e.target.value;
+                if (this.filterElements.tableOperator) this.filterElements.tableOperator.value = e.target.value;
+                this.updateDashboard();
+                saveFilters();
+            });
+        }
+
+        if (this.filterElements.headerOperator) {
+            this.filterElements.headerOperator.addEventListener('change', (e) => {
+                dataProcessor.updateFilter('operator', e.target.value);
+                if (this.filterElements.operator) this.filterElements.operator.value = e.target.value;
+                if (this.filterElements.tableOperator) this.filterElements.tableOperator.value = e.target.value;
+                this.updateDashboard();
+                saveFilters();
+            });
+        }
+
+        if (this.filterElements.tableOperator) {
+            this.filterElements.tableOperator.addEventListener('change', (e) => {
+                dataProcessor.updateFilter('operator', e.target.value);
+                if (this.filterElements.operator) this.filterElements.operator.value = e.target.value;
+                if (this.filterElements.headerOperator) this.filterElements.headerOperator.value = e.target.value;
                 this.updateDashboard();
                 saveFilters();
             });
@@ -160,7 +194,7 @@ class DashboardController {
     // Handle incoming URL parameters from the filter landing page
     handleUrlParameters() {
         const urlParams = new URLSearchParams(window.location.search);
-        const params = ['state', 'city', 'area', 'network', 'pincode'];
+        const params = ['state', 'city', 'area', 'network', 'operator', 'pincode'];
         let hasParams = false;
 
         params.forEach(param => {
@@ -169,6 +203,12 @@ class DashboardController {
                 dataProcessor.updateFilter(param, val);
                 if (this.filterElements[param]) {
                     this.filterElements[param].value = val;
+                }
+
+                // Keep parallel operator dropdowns synced with URL
+                if (param === 'operator') {
+                    if (this.filterElements.headerOperator) this.filterElements.headerOperator.value = val;
+                    if (this.filterElements.tableOperator) this.filterElements.tableOperator.value = val;
                 }
                 hasParams = true;
             }
@@ -202,6 +242,12 @@ class DashboardController {
                         dataProcessor.updateFilter(key, parsed[key]);
                         if (this.filterElements[key]) {
                             this.filterElements[key].value = parsed[key];
+                        }
+
+                        // Keep parallel operator dropdowns synced from LocalStorage
+                        if (key === 'operator') {
+                            if (this.filterElements.headerOperator) this.filterElements.headerOperator.value = parsed[key];
+                            if (this.filterElements.tableOperator) this.filterElements.tableOperator.value = parsed[key];
                         }
                     });
 
@@ -454,6 +500,14 @@ class DashboardController {
     populateNetworkFilter() {
         const networks = dataProcessor.getUniqueValues('network_type');
         this.populateDropdown(this.filterElements.network, networks, 'All');
+    }
+
+    // Populate operator filter
+    populateOperatorFilter() {
+        const operators = dataProcessor.getUniqueValues('operator');
+        this.populateDropdown(this.filterElements.operator, operators, 'All');
+        this.populateDropdown(this.filterElements.headerOperator, operators, 'All');
+        this.populateDropdown(this.filterElements.tableOperator, operators, 'All');
     }
 
     // Generic dropdown population

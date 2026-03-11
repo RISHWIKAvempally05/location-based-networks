@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Ai | TeleSignal</title>
-<link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/common.css">
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
 </head>
 
@@ -15,13 +15,14 @@
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="features.html">Features</a></li>
-<li id="aiNav"><a href="our-ai.html">Our AI</a></li>
+            <li id="aiNav"><a href="our-ai.html" class="active">Our AI</a></li>
+            <li id="forecastNav"><a href="forecasting.html">Forecasting</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-    
-          
- <div class="auth-buttons" id="authContainer">
+
+
+        <div class="auth-buttons" id="authContainer">
             <!-- Logged Out State -->
             <div id="loggedOutButtons">
                 <a href="login.html" class="btn btn-primary">Login</a>
@@ -37,14 +38,14 @@
 
         <!-- Profile Dropdown -->
         <div class="profile-dropdown" id="profileDropdown">
-    <a href="dashboards/user-dashboard.html" class="dropdown-item">
-        <ion-icon name="grid-outline"></ion-icon> Dashboard
-    </a>
+            <a href="dashboards/user-dashboard.html" class="dropdown-item">
+                <ion-icon name="grid-outline"></ion-icon> Dashboard
+            </a>
 
-    <div class="dropdown-item" onclick="window.handleLogout()">
-        <ion-icon name="log-out-outline"></ion-icon> Logout
-    </div>
-</div>
+            <div class="dropdown-item" onclick="window.handleLogout()">
+                <ion-icon name="log-out-outline"></ion-icon> Logout
+            </div>
+        </div>
     </nav>
 
 
@@ -81,12 +82,24 @@
         .form-control:focus {
             outline: none;
             border-color: var(--primary-color);
-            
+
         }
+
         @keyframes resultBlink {
-            0% { opacity: 0; transform: scale(0.95); }
-            50% { opacity: 1; transform: scale(1.02); }
-            100% { opacity: 1; transform: scale(1); }
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         .blink-result {
@@ -94,7 +107,7 @@
         }
 
         .spinner {
-            border: 4px solid rgba(255,255,255,0.2);
+            border: 4px solid rgba(255, 255, 255, 0.2);
             border-top: 4px solid #38bdf8;
             border-radius: 50%;
             width: 25px;
@@ -104,14 +117,30 @@
         }
 
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         @keyframes resultBlink {
-            0% { opacity:0; transform:scale(0.95); }
-            50% { opacity:1; transform:scale(1.02); }
-            100% { opacity:1; transform:scale(1); }
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         .blink-result {
@@ -121,71 +150,75 @@
 
 
     <!-- OUR AI SECTION -->
-<section class="section">
-    <h1 class="section-title">AI Network Prediction</h1>
+    <section class="section">
+        <h1 class="section-title">AI Network Prediction</h1>
 
-    <div class="ai-form-card">
-        <h3 style="margin-bottom: 20px;">Enter Network Details</h3>
+        <div class="ai-form-card">
+            <h3 style="margin-bottom: 20px;">Enter Network Details</h3>
 
-<form id="predictionForm">
+            <form id="predictionForm">
                 <div class="form-group">
-                <label>Network Type</label>
-                <select name="Network_type" class="form-control" required>
-                    <option value="">Select</option>
-                    <option value="4G">4G</option>
-                    <option value="5G">5G</option>
-                </select>
-            </div>
+                    <label>Network Type</label>
+                    <select name="Network_type" class="form-control" required>
+                        <option value="">Select</option>
+                        <option value="4G">4G</option>
+                        <option value="5G" selected>5G</option>
+                    </select>
+                </div>
 
-            <div class="form-group">
-                <label>State</label>
-                <select name="State" class="form-control" required>
-                    <option value="">Select State</option>
-                    <option value="Andhra Pradesh">Andhra Pradesh</option>
-                    <option value="Delhi">Delhi</option>
-                    <option value="Karnataka">Karnataka</option>
-                    <option value="Maharashtra">Maharashtra</option>
-                    <option value="Tamil Nadu">Tamil Nadu</option>
-                    <option value="Telangana">Telangana</option>
-                    <option value="West Bengal">West Bengal</option>
-                </select>
-            </div>
+                <div class="form-group">
+                    <label>State</label>
+                    <select name="State" class="form-control" required>
+                        <option value="">Select State</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Delhi" selected>Delhi</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="West Bengal">West Bengal</option>
+                    </select>
+                </div>
 
-            <div class="form-group">
-                <label>Signal Strength (dBm)</label>
-                <input type="number" name="Signal_strength_dBm" class="form-control" required>
-            </div>
+                <div class="form-group">
+                    <label>Signal Strength (dBm)</label>
+                    <input type="number" name="Signal_strength_dBm" class="form-control" required value="-65"
+                        placeholder="e.g. -65">
+                </div>
 
-            <div class="form-group">
-                <label>No. of Issues Resolved</label>
-                <input type="number" name="No_of_Issues_Resolved" class="form-control" required>
-            </div>
+                <div class="form-group">
+                    <label>No. of Issues Resolved</label>
+                    <input type="number" name="No_of_Issues_Resolved" class="form-control" required value="2"
+                        placeholder="e.g. 2">
+                </div>
 
-            <div class="form-group">
-                <label>Plan Type</label>
-                <select name="Plan_Type" class="form-control" required>
-                    <option value="">Select</option>
-                    <option value="Monthly Plan">Monthly Plan</option>
-                    <option value="3 Months Plan">3 Months Plan</option>
-                    <option value="Yearly Plan">Yearly Plan</option>
-                </select>
-            </div>
+                <div class="form-group">
+                    <label>Plan Type</label>
+                    <select name="Plan_Type" class="form-control" required>
+                        <option value="">Select</option>
+                        <option value="Monthly Plan" selected>Monthly Plan</option>
+                        <option value="3 Months Plan">3 Months Plan</option>
+                        <option value="Yearly Plan">Yearly Plan</option>
+                    </select>
+                </div>
 
-            <div class="form-group">
-                <label>Months Active</label>
-                <input type="number" name="Months_Active" class="form-control" required>
-            </div>
+                <div class="form-group">
+                    <label>Months Active</label>
+                    <input type="number" name="Months_Active" class="form-control" required value="12"
+                        placeholder="e.g. 12">
+                </div>
 
-            <div class="form-group">
-                <label>Latency Score</label>
-                <input type="number" name="Latency_Score" class="form-control" required>
-            </div>
+                <div class="form-group">
+                    <label>Latency Range</label>
+                    <input type="number" name="Latency_Score" class="form-control" required value="40"
+                        placeholder="e.g. 40">
+                </div>
 
-     <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">
-    Predict Performance
-</button>
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">
+                    Predict Performance
+                </button>
 
-<div id="predictionResult" style="
+                <div id="predictionResult" style="
 display:none;
 margin-top:20px;
 padding:15px;
@@ -196,9 +229,9 @@ font-size:18px;
 text-align:center;
 "></div>
 
-</form>
-</div>
-</section>
+            </form>
+        </div>
+    </section>
 
     <!-- FOOTER (Same as contact.html) -->
     <footer>
@@ -231,127 +264,128 @@ text-align:center;
         </div>
     </footer>
 
-<script>
+    <script>
 
-const email = localStorage.getItem("userEmail");
-console.log("[Auth] Stored Email:", email);
+        const email = localStorage.getItem("userEmail");
+        console.log("[Auth] Stored Email:", email);
 
-if(email === "manikanta25632563@gmail.com"){
-    alert("Admins cannot access AI prediction.");
-    window.location.href = "dashboards/admin-dashboard.html";
-}
+        if (email === "manikanta25632563@gmail.com") {
+            alert("Admins cannot access AI prediction.");
+            window.location.href = "dashboards/admin-dashboard.html";
+        }
 
-document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function () {
 
-    console.log("[System] DOM Loaded");
+            console.log("[System] DOM Loaded");
 
-    const operator = localStorage.getItem("userOperator")?.toLowerCase();
-    
-    console.log("[System] Operator from LocalStorage:", operator);
+            const operator = localStorage.getItem("userOperator")?.toLowerCase();
 
-    const form = document.getElementById("predictionForm");
-    const resultDiv = document.getElementById("predictionResult");
+            console.log("[System] Operator from LocalStorage:", operator);
 
-    const API_BASE = location.hostname === "localhost" || location.hostname === "127.0.0.1"
-    ? "http://127.0.0.1:5001"
-    : "https://location-based-network-recommendation.onrender.com";
-    const api = `${API_BASE}/predict`;
+            const form = document.getElementById("predictionForm");
+            const resultDiv = document.getElementById("predictionResult");
 
-    console.log("[System] API Endpoint:", api);
+            const API_BASE = location.hostname === "localhost" || location.hostname === "127.0.0.1"
+                ? "http://127.0.0.1:5001"
+                : "https://location-based-network-recommendation.onrender.com";
+            const api = `${API_BASE}/predict`;
 
-    form.addEventListener("submit", async function(e){
+            console.log("[System] API Endpoint:", api);
 
-        e.preventDefault();
-        console.log("[Form] Form Submitted");
+            form.addEventListener("submit", async function (e) {
 
-        const formData = new FormData(form);
-        formData.append("operator", operator);
+                e.preventDefault();
+                console.log("[Form] Form Submitted");
 
-        console.log("[Form] Data Being Sent:",
-            Object.fromEntries(formData.entries())
-        );
+                const formData = new FormData(form);
+                formData.append("operator", operator);
 
-        resultDiv.style.display = "block";
-        resultDiv.innerHTML = `
+                console.log("[Form] Data Being Sent:",
+                    Object.fromEntries(formData.entries())
+                );
+
+                resultDiv.style.display = "block";
+                resultDiv.innerHTML = `
             <div class="spinner"></div>
             <p>Analyzing Network Performance...</p>
         `;
 
-        const wakeupTimer = setTimeout(()=>{
-            resultDiv.innerHTML = `
+                const wakeupTimer = setTimeout(() => {
+                    resultDiv.innerHTML = `
                 <div class="spinner"></div>
                 <p>Server waking up... please wait</p>
             `;
-        },5000);
+                }, 5000);
 
-        try{
+                try {
 
-            console.log("[API] Sending request to server...");
+                    console.log("[API] Sending request to server...");
 
-const startTime = Date.now();
+                    const startTime = Date.now();
 
-const response = await fetch(api,{
-    method:"POST",
-    body: formData
-});
-            clearTimeout(wakeupTimer);
+                    const response = await fetch(api, {
+                        method: "POST",
+                        body: formData
+                    });
+                    clearTimeout(wakeupTimer);
 
-            const endTime = Date.now();
-            console.log("[API] Response received in", (endTime-startTime),"ms");
+                    const endTime = Date.now();
+                    console.log("[API] Response received in", (endTime - startTime), "ms");
 
-            console.log("[API] Status:", response.status);
+                    console.log("[API] Status:", response.status);
 
-            const rawText = await response.text();
-            console.log("[API] Raw Response:", rawText);
+                    const rawText = await response.text();
+                    console.log("[API] Raw Response:", rawText);
 
-            let data;
+                    let data;
 
-            try{
-                data = JSON.parse(rawText);
-                console.log("[API] Parsed JSON:", data);
-            }
-            catch(err){
-                throw new Error("Invalid JSON returned by server");
-            }
+                    try {
+                        data = JSON.parse(rawText);
+                        console.log("[API] Parsed JSON:", data);
+                    }
+                    catch (err) {
+                        throw new Error("Invalid JSON returned by server");
+                    }
 
-            if(!response.ok){
+                    if (!response.ok) {
 
-                resultDiv.innerHTML = `
+                        resultDiv.innerHTML = `
                     ⚠️ Prediction failed<br>
                     Reason: ${data.error}
                 `;
-                return;
-            }
+                        return;
+                    }
 
-            resultDiv.innerHTML = `
+                    resultDiv.innerHTML = `
                 <h3>AI Prediction Result</h3>
                 <p><b>Operator:</b> ${data.operator}</p>
                 <p><b>Prediction:</b> ${data.prediction}</p>
             `;
 
-        }
-        catch(err){
+                }
+                catch (err) {
 
-            console.error("[Error]", err);
+                    console.error("[Error]", err);
 
-            if(err.name === "AbortError"){
-                resultDiv.innerHTML = `
+                    if (err.name === "AbortError") {
+                        resultDiv.innerHTML = `
                     ⚠️ Server timeout.<br>
                     Backend may be sleeping.
                 `;
-            }else{
-                resultDiv.innerHTML = `
+                    } else {
+                        resultDiv.innerHTML = `
                     ⚠️ Could not contact server.<br>
                     Check console for details.
                 `;
-            }
+                    }
 
-        }
+                }
 
-    });
+            });
 
-});
-</script>
-    
-<script type="module" src="js/auth.js"></script>
+        });
+    </script>
+
+    <script type="module" src="js/auth.js"></script>
+
 </html>
