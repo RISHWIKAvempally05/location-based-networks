@@ -219,13 +219,6 @@
                 </button>
 
                 <div id="predictionResult" style="
-display:none;
-margin-top:20px;
-padding:15px;
-border-radius:10px;
-background:#0f172a;
-color:white;
-font-size:18px;
 text-align:center;
 "></div>
 
@@ -285,9 +278,7 @@ text-align:center;
             const form = document.getElementById("predictionForm");
             const resultDiv = document.getElementById("predictionResult");
 
-            const API_BASE = location.hostname === "localhost" || location.hostname === "127.0.0.1"
-                ? "http://127.0.0.1:5001"
-                : "https://location-based-network-recommendation.onrender.com";
+            const API_BASE ="https://location-based-network-recommendation.onrender.com";
             const api = `${API_BASE}/predict`;
 
             console.log("[System] API Endpoint:", api);
@@ -382,7 +373,6 @@ text-align:center;
                 }
 
             });
-
         });
     </script>
 
